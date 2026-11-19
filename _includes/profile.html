@@ -1,0 +1,23 @@
+{% assign profile = site.profile %}
+<div class="profile-mark">
+  {% if profile.logo and profile.logo != "" %}
+    <img src="{{ profile.logo | relative_url }}" alt="{{ profile.label | escape }}" width="100">
+  {% else %}
+    <span class="profile-initial" aria-hidden="true">{{ site.title | slice: 0 | escape }}</span>
+    <span class="profile-label">{{ profile.label | escape }}</span>
+  {% endif %}
+</div>
+<ul class="profile-links">
+  {% if profile.email and profile.email != "" %}
+    <li><a href="mailto:{{ profile.email | escape }}"><span aria-hidden="true">✉</span> Email</a></li>
+  {% endif %}
+  {% if profile.github and profile.github != "" %}
+    <li><a href="{{ profile.github | escape }}"><span aria-hidden="true">⌘</span> GitHub</a></li>
+  {% endif %}
+  {% if profile.linkedin and profile.linkedin != "" %}
+    <li><a href="{{ profile.linkedin | escape }}"><span aria-hidden="true">▣</span> LinkedIn</a></li>
+  {% endif %}
+  <li><a href="{{ '/projects/' | relative_url }}"><span aria-hidden="true">▤</span> 科研项目</a></li>
+  <li><a href="{{ '/blogs/' | relative_url }}"><span aria-hidden="true">▧</span> 笔记</a></li>
+  <li><a href="{{ '/en/' | relative_url }}"><span aria-hidden="true">文</span>  English</a></li>
+</ul>

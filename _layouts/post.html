@@ -1,0 +1,8 @@
+---
+layout: page
+---
+<p class="post-date">
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+</p>
+{{ content }}
+<p class="post-return"><a href="{{ '/blogs/' | relative_url }}">返回笔记</a></p>

@@ -1,0 +1,54 @@
+# 先改 title，再填写愿意公开的资料。空着的联系方式会自动隐藏。
+title: "李溢涛"
+description: "李溢涛的个人主页，记录智能感知、嵌入式系统与边缘 AI 项目。"
+lang: zh-CN
+timezone: Asia/Shanghai
+url: ""     # 上线后可填 https://你的用户名.github.io
+baseurl: "" # GitHub Actions 构建时会自动取得仓库的路径
+
+profile:
+  label: "辽宁工程技术大学"
+  logo: "" # 可选，例如 /assets/images/logo.png
+  portrait: /assets/images/portrait.jpg
+  portrait_alt: "李溢涛的简历照片"
+  email: ""
+  github: ""   # 填完整地址，例如 https://github.com/你的用户名
+  linkedin: "" # 填完整地址
+
+navigation:
+  - title: 首页
+    url: /
+  - title: 科研项目
+    url: /projects/
+  - title: 教育经历
+    url: /experience/
+  - title: 获奖记录
+    url: /awards/
+  - title: 兴趣方向
+    url: /hobbies/
+  - title: 笔记
+    url: /blogs/
+  - title: English
+    url: /en/
+
+permalink: /blogs/:title/
+strict_front_matter: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - preview.ps1
+  - 打开我的网站.cmd
+  - vendor

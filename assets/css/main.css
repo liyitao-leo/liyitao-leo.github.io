@@ -1,0 +1,313 @@
+/* 全站共用的颜色、字体和段落间距。 */
+:root {
+  --ink: #333332;
+  --muted: #626260;
+  --rule: #dededb;
+  --accent: #513b26;
+  --paper: #fff;
+  --paragraph-space: 1.75rem;
+  --site-font: "LXGW WenKai", "Kaiti SC", KaiTi, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--site-font);
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.19em;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.4rem 0.7rem;
+  background: var(--paper);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-grid {
+  width: min(92%, 80rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-block: 1.75rem 1.2rem;
+}
+
+.site-name,
+.site-header nav {
+  text-transform: uppercase;
+}
+
+.site-name {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  text-decoration: none;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem 1.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav a {
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header nav a:is(:hover, [aria-current]) {
+  text-decoration: overline;
+}
+
+/* 手机端先读正文，再在页面底部显示资料和联系方式。 */
+.main-layout {
+  display: grid;
+  grid-template-areas: "article" "profile";
+}
+
+.profile {
+  grid-area: profile;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+.profile-mark {
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: 100%;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.profile-mark img {
+  display: block;
+  max-width: 100%;
+}
+
+.profile-initial {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid #785138;
+  outline: 1px solid #b58a68;
+  outline-offset: -4px;
+  color: #785138;
+  font: 1.9rem Georgia, serif;
+}
+
+.profile-label {
+  font: 0.78rem Georgia, "Songti SC", SimSun, serif;
+  text-transform: uppercase;
+}
+
+.profile-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-links a {
+  font-style: italic;
+  text-decoration: none;
+}
+
+.profile-links a:hover {
+  text-decoration: underline;
+}
+
+.profile-links span {
+  display: inline-block;
+  width: 1em;
+  margin-right: 0.25em;
+  text-align: center;
+  font: 0.9em system-ui, sans-serif;
+}
+
+.article {
+  display: flow-root;
+  grid-area: article;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.article h1,
+.article h2,
+.article h3 {
+  line-height: 1.2;
+}
+
+.article h1 {
+  margin: 0 0 0.6rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.article h2 {
+  margin: 1.3rem 0 0.8rem;
+  font-size: 1.6rem;
+}
+
+.article p {
+  margin: 0 0 var(--paragraph-space);
+}
+
+.article ul {
+  margin-block: 0 var(--paragraph-space);
+  padding-inline-start: 1.3em;
+  list-style-type: square;
+}
+
+.article li + li {
+  margin-top: 0.28em;
+}
+
+.article img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* float 让介绍绕着照片排。改 width 就能调照片占正文多少宽度。 */
+.article .floatpic {
+  float: right;
+  width: 33%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  margin: 0.05rem 0 0.5rem 1rem;
+}
+
+.article hr {
+  clear: both;
+  margin: 1.45rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.article blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+
+.article pre {
+  overflow: auto;
+  padding: 0.8rem;
+  background: #f7f7f6;
+}
+
+.article code {
+  font-size: 0.85em;
+}
+
+.post-date,
+.list-date,
+.site-footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.list-date {
+  margin-left: 0.5rem;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding-block: 1.15rem 1.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* 宽屏上侧栏与正文分开，标题与正文起点对齐。 */
+@media (min-width: 48rem) {
+  body {
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .site-grid {
+    display: grid;
+    grid-template-columns: 23fr 53fr;
+    width: min(76%, 80rem);
+  }
+
+  .site-header {
+    padding-block: 2.25rem 1.35rem;
+  }
+
+  .site-header ul {
+    column-gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  .main-layout {
+    grid-template-areas: "profile article";
+  }
+
+  .profile {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .profile-mark {
+    min-height: 5.45rem;
+  }
+
+  .article h1 {
+    font-size: 2.25rem;
+  }
+
+  .article h2 {
+    font-size: 1.875rem;
+  }
+
+  .site-footer p {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 86.375rem) {
+  .site-grid {
+    grid-template-columns: 19fr 57fr;
+  }
+}

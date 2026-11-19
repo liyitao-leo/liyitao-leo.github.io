@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  {% if jekyll.environment == "development" %}<meta name="personal-site-preview" content="local">{% endif %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} – {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lxgw-wenkai-webfont/1.7.0/style.css">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  {% include navigation.html %}
+
+  <div class="site-grid main-layout">
+    <main id="content" class="article">
+      <h1>{{ page.title | escape }}</h1>
+      {{ content }}
+    </main>
+    <aside class="profile" aria-label="Site profile">
+      {% include profile.html %}
+    </aside>
+  </div>
+
+  {% include footer.html %}
+</body>
+</html>

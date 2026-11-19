@@ -1,0 +1,6 @@
+{% if site.profile.portrait and site.profile.portrait != "" %}
+  <img class="floatpic"
+       src="{{ site.profile.portrait | relative_url }}"
+       alt="{{ site.profile.portrait_alt | escape }}"
+       width="235" height="283">
+{% endif %}

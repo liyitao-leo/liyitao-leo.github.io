@@ -1,0 +1,13 @@
+<header class="site-grid site-header">
+  <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <nav aria-label="Main navigation">
+    <ul>
+      {% for item in site.navigation %}
+        {% assign section = page.url | slice: 0, item.url.size %}
+        <li>
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and section == item.url %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
