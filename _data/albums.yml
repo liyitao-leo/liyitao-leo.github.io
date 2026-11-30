@@ -1,0 +1,28 @@
+# ============================================================
+# 【摄影相册清单】_data/albums.yml
+# 规则：一个文件夹 = 一个相册（路径为 assets/images/photos/<id>/）。
+# 往对应文件夹里放入 01.jpg、02.jpg… 即可自动收录并按文件名排序，无需改这里。
+# 只有新增相册、换封面或想给某张照片写展签说明时，才需要编辑本文件。
+# ============================================================
+
+- id: huludao-sea
+  title_zh: "葫芦岛的海"
+  title_en: "The Sea at Huludao"
+  date: "2023–2027"
+  cover: "01.jpg"
+  intro_zh: ""
+  intro_en: ""
+  captions:
+    # 示例（按文件名写对应说明，不写则留空）：
+    # "01.jpg":
+    #   zh: "龙湾，傍晚"
+    #   en: "Longwan coast at dusk"
+
+- id: campus
+  title_zh: "校园"
+  title_en: "Campus"
+  date: "2023–2027"
+  cover: "01.jpg"
+  intro_zh: ""
+  intro_en: ""
+  captions: {}

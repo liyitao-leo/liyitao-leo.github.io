@@ -1,0 +1,30 @@
+# ============================================================
+# 【常听专辑清单】_data/music.yml
+# 供「爱好」页的音乐板块（唱片目录）自动读取，按你自己的喜好增删即可（多于 6 张会自动支持列表滚动）。
+# cover 放进 assets/images/music/ 即可；建议正方形 JPG、边长 300px 左右，加载极快。
+# ============================================================
+
+- title: "Westside Whimsy"
+  artist: "Jhené Aiko"
+  year: "2026"
+  cover: "/assets/images/music/Westside Whimsy.jpg"
+
+- title: "Frequency of Love"
+  artist: "Victoria Monét"
+  year: "2026"
+  cover: "/assets/images/music/Frequency Of Love.jpg"
+
+- title: "Hope Handwritten"
+  artist: "Hope Tala"
+  year: "2025"
+  cover: "/assets/images/music/Hope Handwritten.jpg"
+
+- title: "Where the Butterflies Go in the Rain (Deluxe)"
+  artist: "Raveena"
+  year: "2025"
+  cover: "/assets/images/music/Where the Butterflies Go in the Rain (Deluxe).jpg"
+
+- title: "Public Displays of Affection: The Album"
+  artist: "Muni Long"
+  year: "2022"
+  cover: "/assets/images/music/Public Displays Of Affection The Album.jpg"

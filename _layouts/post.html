@@ -1,8 +1,14 @@
 ---
 layout: page
 ---
+{%- comment -%}
+============================================================
+【博客文章详情模板】_layouts/post.html
+作用：在普通页面骨架基础上，给 _posts/ 中的每篇博客自动加上发布日期和“返回博客”链接。
+============================================================
+{%- endcomment -%}
 <p class="post-date">
   <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
 </p>
 {{ content }}
-<p class="post-return"><a href="{{ '/blogs/' | relative_url }}">返回笔记</a></p>
+<p class="post-return"><a href="{{ '/blogs/' | relative_url }}">返回博客列表</a></p>

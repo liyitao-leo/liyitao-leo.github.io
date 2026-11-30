@@ -1,0 +1,67 @@
+{%- comment -%}
+============================================================
+【「我的足迹」3D 线稿地球组件】_includes/travel-globe.html
+作用：使用 HiDPI Canvas + D3 正射投影绘制可拖拽、可三级放大的 3D 线稿地球。
+首屏只加载本地 world-base.topo.json；点击标记放大时按需加载对应省市界与周边城市名。
+右侧城市列表支持纵向滚动，城市增多时保持页面高度整洁。
+============================================================
+{%- endcomment -%}
+{% assign travels = site.data.travels %}
+<section class="footprint-shell"
+         data-travel-globe
+         data-lang="{{ page.lang | default: 'zh' }}"
+         data-geo-base="{{ '/assets/vendor/geo' | relative_url }}"
+         data-geo-ver="{{ site.time | date: '%s' }}">
+  <div class="footprint-stage">
+    <div class="footprint-canvas-wrap">
+      <canvas class="footprint-canvas" width="440" height="440" role="img" aria-label="{% if page.lang == 'en' %}Interactive 3D globe of my places{% else %}可缩放 3D 线稿足迹地球{% endif %}"></canvas>
+      <div class="footprint-zoom-group" aria-label="{% if page.lang == 'en' %}Zoom controls{% else %}缩放控制{% endif %}">
+        <button type="button" class="globe-tool-btn" data-globe-zoom-in aria-label="{% if page.lang == 'en' %}Zoom in{% else %}放大{% endif %}">+</button>
+        <button type="button" class="globe-tool-btn" data-globe-zoom-out aria-label="{% if page.lang == 'en' %}Zoom out{% else %}缩小{% endif %}">−</button>
+      </div>
+    </div>
+    <div class="footprint-controls">
+      <button type="button" class="globe-btn" data-globe-reset hidden>
+        {% if page.lang == 'en' %}Back to Global{% else %}回到全球{% endif %}
+      </button>
+      <button type="button" class="globe-btn" data-globe-toggle>
+        {% if page.lang == 'en' %}Pause Spin{% else %}暂停自转{% endif %}
+      </button>
+    </div>
+  </div>
+
+  <div class="footprint-panel">
+    <div class="footprint-index-wrap">
+      <ul class="footprint-index" data-globe-index>
+        {% for place in travels %}
+          <li>
+            <button type="button" class="footprint-index-btn" data-place-index="{{ forloop.index0 }}">
+              <span class="fp-dot" aria-hidden="true"></span>
+              <span class="fp-name">{% if page.lang == 'en' %}{{ place.name_en | default: place.name_zh | escape }}{% else %}{{ place.name_zh | escape }}{% endif %}</span>
+              <span class="fp-date">{{ place.date | escape }}</span>
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="footprint-card" data-globe-card>
+      <div class="fp-card-top">
+        <strong class="fp-card-title" data-card-title></strong>
+      </div>
+      <p class="fp-card-meta" data-card-meta></p>
+      <p class="fp-card-note" data-card-note></p>
+      <p class="fp-card-action" data-card-album-wrap hidden>
+        <button type="button" class="editorial-link fp-album-btn" data-card-album>
+          {% if page.lang == 'en' %}Related photos →{% else %}相关照片 →{% endif %}
+        </button>
+      </p>
+    </div>
+  </div>
+
+  <script type="application/json" class="travel-globe-data">{{ travels | jsonify }}</script>
+</section>
+
+<script src="{{ '/assets/vendor/d3-array.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/vendor/d3-geo.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/vendor/topojson-client.min.js' | relative_url }}" defer></script>

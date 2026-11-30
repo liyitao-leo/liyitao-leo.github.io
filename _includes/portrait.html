@@ -1,6 +1,13 @@
+{%- comment -%}
+============================================================
+【首页个人照片组件】_includes/portrait.html
+作用：在中英文首页右侧嵌入个人照片，图片路径与宽度在 _config.yml 的 portrait / portrait_width 修改。
+使用 div 包裹，避免被 Markdown 误当成普通段落缩进。
+============================================================
+{%- endcomment -%}
 {% if site.profile.portrait and site.profile.portrait != "" %}
-  <img class="floatpic"
-       src="{{ site.profile.portrait | relative_url }}"
-       alt="{{ site.profile.portrait_alt | escape }}"
-       width="235" height="283">
+<div class="floatpic" {% if site.profile.portrait_width %}style="--portrait-width: {{ site.profile.portrait_width }};"{% endif %}>
+  <img src="{{ site.profile.portrait | strip | relative_url }}"
+       alt="{{ site.profile.portrait_alt | escape }}">
+</div>
 {% endif %}

@@ -1,0 +1,127 @@
+{%- comment -%}
+============================================================
+【分主题摄影相册索引 + 米白底翻阅视图】_includes/album-index.html
+作用：读取 _data/albums.yml，并自动扫描 assets/images/photos/<id>/ 目录下的全部照片（按文件名排序）。
+新增照片只需把图片放进对应相册文件夹（如 01.jpg、02.jpg），无需编辑任何代码或 YAML。
+============================================================
+{%- endcomment -%}
+{% assign albums = site.data.albums %}
+{% if albums and albums.size > 0 %}
+  <div class="album-grid" data-album-index>
+    {% for album in albums %}
+      {% assign folder_prefix = '/assets/images/photos/' | append: album.id | append: '/' %}
+      {% assign matched_files = site.static_files | where_exp: "f", "f.path contains folder_prefix" | sort: "name" %}
+      {% assign photo_count = 0 %}
+      {% assign first_photo = "" %}
+      {% assign chosen_cover = "" %}
+      {% for file in matched_files %}
+        {% assign ext = file.extname | downcase %}
+        {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' %}
+          {% assign photo_count = photo_count | plus: 1 %}
+          {% if first_photo == "" %}{% assign first_photo = file.path %}{% endif %}
+          {% if album.cover and file.name == album.cover %}{% assign chosen_cover = file.path %}{% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if chosen_cover == "" %}{% assign chosen_cover = first_photo %}{% endif %}
+
+      {% if photo_count > 0 %}
+        {% assign a_title = album.title_zh %}
+        {% if page.lang == 'en' %}{% assign a_title = album.title_en | default: album.title_zh %}{% endif %}
+        <article class="album-card">
+          <button type="button"
+                  class="album-trigger"
+                  data-open-album="{{ album.id | escape }}"
+                  aria-label="{{ a_title | escape }}">
+            <span class="album-stack">
+              <span class="album-frame">
+                <img src="{{ chosen_cover | relative_url }}" alt="{{ a_title | escape }}" loading="lazy">
+              </span>
+            </span>
+            <span class="album-info">
+              <span class="album-title">{{ a_title | escape }}</span>
+              <span class="album-meta">
+                {% if album.date and album.date != "" %}{{ album.date | escape }} · {% endif %}{% if page.lang == 'en' %}{{ photo_count }} {% if photo_count == 1 %}photo{% else %}photos{% endif %}{% else %}{{ photo_count }} 张{% endif %}
+              </span>
+            </span>
+          </button>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <script type="application/json" id="albums-data">
+    [
+      {% assign first_album = true %}
+      {% for album in albums %}
+        {% assign folder_prefix = '/assets/images/photos/' | append: album.id | append: '/' %}
+        {% assign matched_files = site.static_files | where_exp: "f", "f.path contains folder_prefix" | sort: "name" %}
+        {% assign a_title = album.title_zh %}
+        {% assign a_intro = album.intro_zh %}
+        {% if page.lang == 'en' %}
+          {% assign a_title = album.title_en | default: album.title_zh %}
+          {% assign a_intro = album.intro_en | default: album.intro_zh %}
+        {% endif %}
+        {% unless first_album %},{% endunless %}{% assign first_album = false %}
+        {
+          "id": {{ album.id | jsonify }},
+          "title": {{ a_title | jsonify }},
+          "date": {{ album.date | default: "" | jsonify }},
+          "intro": {{ a_intro | default: "" | jsonify }},
+          "photos": [
+            {% assign first_img = true %}
+            {% for file in matched_files %}
+              {% assign ext = file.extname | downcase %}
+              {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.webp' %}
+                {% assign cap_raw = album.captions[file.name] %}
+                {% assign cap_text = "" %}
+                {% if cap_raw %}
+                  {% if cap_raw.zh or cap_raw.en %}
+                    {% if page.lang == 'en' %}{% assign cap_text = cap_raw.en | default: cap_raw.zh %}{% else %}{% assign cap_text = cap_raw.zh | default: cap_raw.en %}{% endif %}
+                  {% else %}
+                    {% assign cap_text = cap_raw %}
+                  {% endif %}
+                {% endif %}
+                {% unless first_img %},{% endunless %}{% assign first_img = false %}
+                {
+                  "src": {{ file.path | relative_url | jsonify }},
+                  "name": {{ file.name | jsonify }},
+                  "caption": {{ cap_text | default: "" | jsonify }}
+                }
+              {% endif %}
+            {% endfor %}
+          ]
+        }
+      {% endfor %}
+    ]
+  </script>
+
+  <div class="album-reader" id="album-reader" hidden role="dialog" aria-modal="true" aria-label="{% if page.lang == 'en' %}Photo album viewer{% else %}相册翻阅视图{% endif %}">
+    <div class="reader-surface">
+      <header class="reader-header">
+        <div class="reader-heading">
+          <strong class="reader-album-title"></strong>
+          <span class="reader-album-date"></span>
+        </div>
+        <button type="button" class="reader-close" data-reader-close aria-label="{% if page.lang == 'en' %}Close{% else %}关闭{% endif %}">
+          {% if page.lang == 'en' %}Close ×{% else %}关闭 ×{% endif %}
+        </button>
+      </header>
+
+      <div class="reader-stage" data-reader-stage>
+        <button type="button" class="reader-nav reader-prev" data-reader-prev aria-label="{% if page.lang == 'en' %}Previous photo{% else %}上一张{% endif %}">‹</button>
+        <figure class="reader-figure">
+          <div class="reader-mat">
+            <img class="reader-img" src="" alt="">
+          </div>
+          <figcaption class="reader-bar">
+            <span class="reader-caption"></span>
+            <span class="reader-counter"></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="reader-nav reader-next" data-reader-next aria-label="{% if page.lang == 'en' %}Next photo{% else %}下一张{% endif %}">›</button>
+      </div>
+
+      <div class="reader-thumbs" data-reader-thumbs aria-label="{% if page.lang == 'en' %}Thumbnails{% else %}缩略图{% endif %}"></div>
+    </div>
+  </div>
+{% endif %}

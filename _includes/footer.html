@@ -1,5 +1,12 @@
+{%- comment -%}
+============================================================
+【底部版权栏组件】_includes/footer.html
+作用：在每页底部显示年份、姓名及开源模板致谢。
+============================================================
+{%- endcomment -%}
 <footer class="site-grid site-footer">
-  <p>© {{ site.time | date: "%Y" }} {{ site.title | escape }}.
+  {% if page.lang == 'en' %}{% assign site_display_name = site.title_en | default: site.title %}{% else %}{% assign site_display_name = site.title %}{% endif %}
+  <p>© {{ site.time | date: "%Y" }} {{ site_display_name | escape }}.
     Built with <a href="https://jekyllrb.com/">Jekyll</a>.
     Layout adapted from <a href="https://github.com/GuangLun2000/GuangLun2000.github.io">Hanlin Cai’s open-source site</a>,
     based on <a href="https://github.com/mmistakes/minimal-mistakes">Minimal Mistakes</a>.

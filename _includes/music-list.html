@@ -1,0 +1,34 @@
+{%- comment -%}
+============================================================
+【音乐唱片目录组件】_includes/music-list.html
+作用：读取 _data/music.yml 生成 CD 曲目表风格的常听专辑列表，
+末尾展示 _config.yml 中配置的网易云音乐主页链接（新标签打开，不嵌入 iframe）。
+============================================================
+{%- endcomment -%}
+{% assign albums = site.data.music %}
+{% if albums and albums.size > 0 %}
+  <ul class="music-catalog">
+    {% for item in albums %}
+      <li class="music-row">
+        {% if item.cover and item.cover != "" %}
+          <img class="music-cover" src="{{ item.cover | strip | relative_url | replace: ' ', '%20' }}" alt="{{ item.title | escape }}" width="40" height="40" loading="lazy">
+        {% else %}
+          <span class="music-index" aria-hidden="true">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
+        {% endif %}
+        <span class="music-title">{{ item.title | escape }}</span>
+        <span class="music-artist">{{ item.artist | escape }}</span>
+        {% if item.year and item.year != "" %}
+          <span class="music-year">{{ item.year | escape }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% if site.profile.netease_music and site.profile.netease_music != "" %}
+  <p class="music-link-row">
+    <a class="editorial-link" href="{{ site.profile.netease_music | escape }}">
+      {% if page.lang == 'en' %}NetEase Cloud Music Profile →{% else %}网易云音乐主页 →{% endif %}
+    </a>
+  </p>
+{% endif %}

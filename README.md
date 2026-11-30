@@ -1,21 +1,39 @@
-# 李溢涛的个人网站
+# 个人主页维护地图（VS Code 速查手册）
 
-## 第一次只学改一句话
+以后在 VS Code 编辑网站，直接点 **文件 → 打开文件夹**，选中 `桌面/个人网站/site-jekyll`。
+运行生成的 `_site`、`.jekyll-cache` 等系统目录已通过 `.vscode/settings.json` 自动隐藏，你在左边看到的都是真正有用的文件。
 
-1. 双击本目录里的「打开我的网站.cmd」，等浏览器打开首页。预览时让启动窗口保持打开。
-2. 用记事本打开同目录的 `index.md`，找到「近期动态」。
-3. 在下面添一行，例如 `- 今天整理了涵安智行的项目照片。`，按 Ctrl+S 保存。回到浏览器就能看到这句话。
+---
 
-以后想改项目介绍，打开 `projects.md`。想改教育经历，打开 `experience.md`。想改获奖记录，打开 `awards.md`。替换照片时，用自己的 JPG 图片覆盖 `assets/images/portrait.jpg`。
+## 一、平时改内容，只看这 4 个地方
 
-## 把修改发到网上
+| 你想改什么 | 打开哪个文件夹 / 文件 | 说明 |
+| :--- | :--- | :--- |
+| **所有中文页面内容** | `zh/` 文件夹 | `home.md`（首页）、`experience.md`（经历与项目）、`publications.md`（论文）、`awards.md`（荣誉）、`hobbies.md`（爱好）、`blogs.md`（博客列表）、`contact.md`（联系我） |
+| **所有英文页面内容** | `en/` 文件夹 | 与 `zh/` 下的 **7 个文件名完全一一对应**，一一对照修改即可 |
+| **姓名、校徽、多邮箱、网易云、照片尺寸、跳转设置** | `_config.yml` | 里面每行都有中文注释；**改完 `_config.yml` 后需重启本地预览生效** |
+| **3D 地球旅行足迹 & 摄影相册照片** | `_data/travels.yml` 和 `_data/photos.yml` | 加城市或加照片直接按文件里的注释多抄几行即可，不用碰 HTML/JS |
+| **写新博客文章** | `_posts/` 文件夹 | 复制现有文件，改名为 `年-月-日-英文名.md` 即可自动出现在博客页 |
 
-本地保存后，你的电脑会先显示新内容。GitHub 仓库保存网站文件，GitHub Pages 把网页展示给访客。首次发布要把这个目录连接到自己的 GitHub 仓库，并选择 GitHub Actions 作为 Pages 发布来源。
+---
 
-设置完成后，可以用 GitHub Desktop 打开这个仓库，查看修改，在 Summary 填写「更新个人简介」，点击 Commit to main，再点击 Push origin。仓库 Actions 页显示绿色对勾后，打开 Pages 提供的网址，就能看到新版。
+## 二、其他文件夹是干嘛的？（一般不用动）
 
-## 文件与来源
+- `assets/images/`：图片按用途分三个位置存放：
+  - 根目录 `assets/images/`：个人头像（`portrait2.jpg`）与校徽（`SWJTU校徽.jpg`）；
+  - `assets/images/projects/`：**项目照片专用**（在 `zh/experience.md` 与 `en/experience.md` 中引用）；
+  - `assets/images/photos/`：**个人摄影相册专用**（可按主题再建子文件夹）。
+- `assets/css/main.css`：全站颜色、字号、卡片、相册和 3D 地球的外观样式。
+- `assets/js/site.js`：链接新开标签页、一键复制邮箱、相册放大灯箱、3D 地球交互逻辑。
+- `_layouts/` 与 `_includes/`：网页骨架与公共模块（导航栏、侧边栏、相册组件、3D 地球组件），每个文件顶部都有中文注释说明作用。
+- `打开我的网站.cmd`：在 Windows 文件夹双击即可启动本地预览（`http://127.0.0.1:4000/`）。
 
-配置文件 `_config.yml` 管站名和联系方式。改配置后需要重启预览。博客文章在 `_posts`，复制已有文章、修改日期、文件名和内容后就会自动出现在笔记列表。样式文件是 `assets/css/main.css`。
+---
 
-资料和照片根据本人提供的简历整理。版式参考 [Hanlin Cai 的开源个人网站](https://github.com/GuangLun2000/GuangLun2000.github.io)，原项目的版权与许可见 LICENSE。
+## 三、常用操作速查
+
+1. **加第二个邮箱**：打开 `_config.yml`，找到 `emails:`，取消下方示例的 `#` 注释填上新邮箱，重启预览即可在「邮箱 / 联系我」页看到并一键复制。
+2. **加网易云音乐主页**：打开 `_config.yml`，在 `netease_music: ""` 引号里粘贴你的网易云个人主页链接。
+3. **给相册加照片**：把 JPG 照片放进 `assets/images/photos/`，然后在 `_data/photos.yml` 取消注释填上文件名和说明。
+4. **给 3D 地球加去过的城市**：打开 `_data/travels.yml`，照着现有城市复制一段，改成新城市的经纬度和回忆。
+5. **改链接跳转方式**：在 `_config.yml` 找到 `link_target_mode:`，`"all"` 是所有页面跳转都新开标签页，改成 `"external"` 则仅站外链接新开标签页。

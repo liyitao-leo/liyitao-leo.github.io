@@ -1,11 +1,40 @@
+{%- comment -%}
+============================================================
+【顶部导航栏组件】_includes/navigation.html
+作用：显示左上角姓名（中文“李溢涛”/英文“YITAO LI”）以及顶部导航菜单与中英文切换按钮。
+菜单文字与顺序在 _config.yml 的 navigation_zh / navigation_en 修改。
+============================================================
+{%- endcomment -%}
 <header class="site-grid site-header">
-  <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  {% if page.lang == 'en' %}
+    {% assign navigation = site.navigation_en %}
+    {% assign home_url = '/en/' %}
+    {% assign site_display_name = site.title_en | default: site.title %}
+    {% assign language_url = page.url | remove_first: '/en' %}
+  {% else %}
+    {% assign navigation = site.navigation_zh %}
+    {% assign home_url = '/' %}
+    {% assign site_display_name = site.title %}
+    {% assign language_url = page.url | prepend: '/en' %}
+  {% endif %}
+  {% if page.collection == 'posts' %}
+    {% if page.lang == 'en' %}
+      {% assign language_url = '/' %}
+    {% else %}
+      {% assign language_url = '/en/' %}
+    {% endif %}
+  {% endif %}
+  <a class="site-name" href="{{ home_url | relative_url }}" style="--logo-width: {{ site.profile.logo_width | default: 130 }}px;">{{ site_display_name | escape }}</a>
   <nav aria-label="Main navigation">
     <ul>
-      {% for item in site.navigation %}
+      {% for item in navigation %}
         {% assign section = page.url | slice: 0, item.url.size %}
+        {% assign link_url = item.url %}
+        {% if forloop.last %}
+          {% assign link_url = language_url %}
+        {% endif %}
         <li>
-          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and section == item.url %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
+          <a href="{{ link_url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url != '/' and item.url != '/en/' and section == item.url %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
         </li>
       {% endfor %}
     </ul>

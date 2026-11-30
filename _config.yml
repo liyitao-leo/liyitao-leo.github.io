@@ -1,36 +1,98 @@
-# 先改 title，再填写愿意公开的资料。空着的联系方式会自动隐藏。
+# ============================================================
+# 全站总配置文件（改完本文件后，需要重启本地预览才能生效）
+# 平时修改页面正文请直接去 zh/（中文）和 en/（英文）文件夹
+# ============================================================
+
+# 网站名称（左上角、浏览器标签页与页脚显示）
 title: "李溢涛"
-description: "李溢涛的个人主页，记录智能感知、嵌入式系统与边缘 AI 项目。"
+title_en: "YITAO LI"
+
+# 网站简介（供搜索引擎和微信/QQ转发链接卡片抓取，不直接显示在网页正文）
+description: "李溢涛的个人主页。西南交通大学准硕士研究生（2027级），本科就读于辽宁工程技术大学电子信息工程专业。"
+
 lang: zh-CN
 timezone: Asia/Shanghai
-url: ""     # 上线后可填 https://你的用户名.github.io
-baseurl: "" # GitHub Actions 构建时会自动取得仓库的路径
+url: "https://liyitao-leo.github.io"
+baseurl: "" # GitHub Actions 构建时会自动取得仓库路径
 
+# 链接打开方式：
+# - "external" : 仅跳转到外部网站（如 GitHub、网易云）时新开标签页，站内页面（含邮箱页、中英文切换）在当前页打开
+# - "all"      : 所有页面跳转均新开标签页
+link_target_mode: "external"
+
+# 隐私访问统计（仅你自己登录 Cloudflare 后台可见，网页上不显示任何访客数字；仅上线后的生产环境生效）
+# 申请位置：https://dash.cloudflare.com/ -> Analytics & Logs -> Web Analytics -> Add a site -> 复制 token 填在下方引号内
+cloudflare_analytics_token: ""
+
+# ------------------------------------------------------------
+# 左侧个人名片栏配置（空着的项会自动隐藏）
+# ------------------------------------------------------------
 profile:
-  label: "辽宁工程技术大学"
-  logo: "" # 可选，例如 /assets/images/logo.png
-  portrait: /assets/images/portrait.jpg
-  portrait_alt: "李溢涛的简历照片"
-  email: ""
-  github: ""   # 填完整地址，例如 https://github.com/你的用户名
-  linkedin: "" # 填完整地址
+  label: "西南交通大学"
+  logo: "/assets/images/SWJTU校徽.jpg" # 校徽路径（可换成 校徽-B.jpg / 校徽-W.jpg）
+  logo_width: 130                     # 校徽宽度（像素），数字越大校徽越大
+  portrait: "/assets/images/portrait2.jpg"
+  portrait_width: "28%"               # 首页个人照片宽度（如 "28%"、"33%" 或 "240px"）
+  portrait_alt: "李溢涛的照片"
+  github: "https://github.com/leo20050215"
+  netease_music: "https://music.163.com/#/user/home?id=1523042944" # 网易云音乐主页完整地址
+  linkedin: ""                        # 可选：LinkedIn 完整地址
 
-navigation:
+# ------------------------------------------------------------
+# 联系我页面（/contact/ 与 /en/contact/）展示的邮箱列表
+# 支持填写多个邮箱，网页上会逐条展示并自带「复制」按钮，不再弹 mailto
+# ------------------------------------------------------------
+emails:
+  - address: "liyitao0215@163.com"
+    label_zh: "常用个人邮箱"
+    label_en: "Personal Email"
+    note_zh: "日常联系、项目交流与合作欢迎发邮件至此邮箱"
+    note_en: "For general inquiries, collaborations, or project discussions"
+  # 如需增加第二个邮箱（例如学校邮箱或备用邮箱），去掉下面 5 行开头的 # 号并修改即可：
+  # - address: "yourname@my.swjtu.edu.cn"
+  #   label_zh: "学术 / 校园邮箱"
+  #   label_en: "Academic Email"
+  #   note_zh: "学术交流与研究生阶段联络"
+  #   note_en: "For academic correspondence"
+
+# ------------------------------------------------------------
+# 顶部导航栏菜单（中英文分别对应 zh/ 和 en/ 下的页面）
+# ------------------------------------------------------------
+navigation_zh:
   - title: 首页
     url: /
-  - title: 科研项目
-    url: /projects/
-  - title: 教育经历
+  - title: 经历
     url: /experience/
-  - title: 获奖记录
+  - title: 论文
+    url: /publications/
+  - title: 荣誉
     url: /awards/
-  - title: 兴趣方向
+  - title: 爱好
     url: /hobbies/
-  - title: 笔记
+  - title: 博客
     url: /blogs/
   - title: English
     url: /en/
 
+navigation_en:
+  - title: Main
+    url: /en/
+  - title: Experience
+    url: /en/experience/
+  - title: Publications
+    url: /en/publications/
+  - title: Awards
+    url: /en/awards/
+  - title: Hobbies
+    url: /en/hobbies/
+  - title: Blogs
+    url: /en/blogs/
+  - title: 中文
+    url: /
+
+# ------------------------------------------------------------
+# Jekyll 引擎默认设置（一般无需修改）
+# ------------------------------------------------------------
 permalink: /blogs/:title/
 strict_front_matter: true
 
@@ -52,3 +114,5 @@ exclude:
   - preview.ps1
   - 打开我的网站.cmd
   - vendor
+  - .vscode
+  - assets/images/photos

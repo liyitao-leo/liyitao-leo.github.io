@@ -1,0 +1,192 @@
+# ============================================================
+# 【我的足迹数据】_data/travels.yml
+# 供「爱好」页的 3D 线稿地球自动读取。
+# 排序方式：当前/即将求学地置顶，其余按时间倒序，家乡放末尾（页面不再编号）。
+# 字段说明：
+#   type   : study（求学）| exchange（交流）| competition（竞赛）| trip（出行）| home（家乡）
+#   region : 点击放大时按需加载的精细地理包：
+#            cn-210000（辽宁）| cn-510000（四川）| cn-410000（河南）| cn-350000（福建）
+#            cn-500000（重庆）| cn-610000（陕西）| cn-220000（吉林）| ru（俄罗斯）| cn（仅中国省界）
+#   zoom   : 点击该地点后的放大倍数（建议国内省内 8–9.5，国外区域 5.5–7）
+#   album  : （可选）关联 _data/albums.yml 里的相册 id，卡片会出现「相关照片 →」按钮
+# ============================================================
+
+- id: huludao
+  name_zh: "葫芦岛"
+  name_en: "Huludao"
+  place_zh: "辽宁 · 辽宁工程技术大学"
+  place_en: "Liaoning, China · LNTU"
+  lat: 40.7110
+  lon: 120.8369
+  date: "2023–2027"
+  type: study
+  region: "cn-210000"
+  zoom: 9.0
+  album: "huludao-sea"
+  note_zh: "本科四年所在地，在电子与信息工程学院与博智超云实验室度过了大多数时光。"
+  note_en: "Four undergraduate years at Liaoning Technical University and the Bozhi Chaoyun Lab."
+
+- id: chengdu
+  name_zh: "成都"
+  name_en: "Chengdu"
+  place_zh: "四川 · 西南交通大学"
+  place_en: "Sichuan, China · SWJTU"
+  lat: 30.6586
+  lon: 104.0648
+  date: "2027–"
+  type: study
+  region: "cn-510000"
+  zoom: 8.5
+  album: ""
+  note_zh: "2027 级入学，将在这里开始硕士阶段的学习。"
+  note_en: "Enrolling in 2027 to begin my master's studies here."
+
+- id: xian
+  name_zh: "西安"
+  name_en: "Xi'an"
+  place_zh: "陕西 · 西安电子科技大学"
+  place_en: "Shaanxi, China · Xidian University"
+  lat: 34.2658
+  lon: 108.9541
+  date: "2026.09"
+  type: exchange
+  region: "cn-610000"
+  zoom: 8.5
+  album: ""
+  note_zh: "2026.09 西安电子科技大学预推免面试，其实觉得那个课题组挺好的。"
+  note_en: "Sep 2026 — Pre-admission graduate interview at Xidian University; genuinely liked that research group."
+
+- id: chongqing
+  name_zh: "重庆"
+  name_en: "Chongqing"
+  place_zh: "重庆"
+  place_en: "Chongqing, China"
+  lat: 29.5630
+  lon: 106.5516
+  date: "2023.07 · 2026.09"
+  type: trip
+  region: "cn-500000"
+  zoom: 8.5
+  album: ""
+  note_zh: "2023.07 高考后的旅行；2026.09 重庆大学预推免面试。"
+  note_en: "Jul 2023 — Post-Gaokao trip; Sep 2026 — Pre-admission graduate interview at Chongqing University."
+
+- id: yekaterinburg
+  name_zh: "叶卡捷琳堡"
+  name_en: "Yekaterinburg"
+  place_zh: "俄罗斯 · 乌拉尔联邦大学"
+  place_en: "Sverdlovsk Oblast, Russia · UrFU"
+  lat: 56.8389
+  lon: 60.6057
+  date: "2026.07"
+  type: exchange
+  region: "ru"
+  zoom: 6.2
+  album: ""
+  note_zh: "学校公派参加 2026 Summer University 夏季大学项目，带领团队在 HackAtom 国际黑客松获 Best Project。"
+  note_en: "University-sponsored 2026 Summer University program at UrFU; led our team to win Best Project in the HackAtom International Hackathon."
+
+- id: shenyang
+  name_zh: "沈阳"
+  name_en: "Shenyang"
+  place_zh: "辽宁 · 东北大学 / 沈阳师范大学"
+  place_en: "Liaoning, China · NEU / SYNU"
+  lat: 41.8057
+  lon: 123.4315
+  date: "2025.08 · 2026.05"
+  type: competition
+  region: "cn-210000"
+  zoom: 9.0
+  album: ""
+  note_zh: "2025.08 东北大学，全国大学生电子设计竞赛评测；2026.05 沈阳师范大学，中国大学生计算机设计大赛省赛。"
+  note_en: "Aug 2025 — National Undergraduate Electronics Design Contest evaluation at Northeastern University; May 2026 — Provincial finals of the Chinese Collegiate Computing Competition at Shenyang Normal University."
+
+- id: dalian
+  name_zh: "大连"
+  name_en: "Dalian"
+  place_zh: "辽宁 · 大连交通大学 / 大连大学"
+  place_en: "Liaoning, China · DJTU / DLU"
+  lat: 38.9140
+  lon: 121.6147
+  date: "2025.11 · 2026.05"
+  type: competition
+  region: "cn-210000"
+  zoom: 9.0
+  album: ""
+  note_zh: "2025.11 大连交通大学，辽宁省大学生交通科技竞赛决赛；2026.05 大连大学，辽宁省大学生无线电测定向大赛决赛。"
+  note_en: "Nov 2025 — Liaoning Provincial College Students' Transport Science and Technology Competition finals at Dalian Jiaotong University; May 2026 — Liaoning Provincial Radio Direction Finding & Orienteering Competition finals at Dalian University."
+
+- id: changchun
+  name_zh: "长春"
+  name_en: "Changchun"
+  place_zh: "吉林 · 吉林大学"
+  place_en: "Jilin, China · Jilin University"
+  lat: 43.8171
+  lon: 125.3235
+  date: "2025.08"
+  type: competition
+  region: "cn-220000"
+  zoom: 8.5
+  album: ""
+  note_zh: "2025.08 吉林大学，全国大学生物联网设计竞赛东北赛区决赛。"
+  note_en: "Aug 2025 — Northeast Regional Finals of the National College Students' IoT Design Competition at Jilin University."
+
+- id: fuxin
+  name_zh: "阜新"
+  name_en: "Fuxin"
+  place_zh: "辽宁 · 辽宁工程技术大学北校区"
+  place_en: "Liaoning, China · LNTU North Campus"
+  lat: 42.0216
+  lon: 121.6703
+  date: "2025.06"
+  type: study
+  region: "cn-210000"
+  zoom: 9.0
+  album: ""
+  note_zh: "2025.06，去过的唯一一次本校阜新北校区。"
+  note_en: "Jun 2025 — My only visit to LNTU's Fuxin North Campus."
+
+- id: xiamen
+  name_zh: "厦门"
+  name_en: "Xiamen"
+  place_zh: "福建"
+  place_en: "Fujian, China"
+  lat: 24.4798
+  lon: 118.0894
+  date: "2019.08"
+  type: trip
+  region: "cn-350000"
+  zoom: 8.8
+  album: ""
+  note_zh: "2019.08 和一群同龄人一次（貌似叫旅行社的研学），也是我第一次坐飞机。"
+  note_en: "Aug 2019 — A group tour with peers (something like a travel-agency study trip); my very first flight."
+
+- id: zhengzhou
+  name_zh: "郑州"
+  name_en: "Zhengzhou"
+  place_zh: "河南"
+  place_en: "Henan, China"
+  lat: 34.7466
+  lon: 113.6254
+  date: "-"
+  type: trip
+  region: "cn-410000"
+  zoom: 8.8
+  album: ""
+  note_zh: "河南省会，省内常去往返的城市。"
+  note_en: "Capital of Henan, a city I frequently pass through within the province."
+
+- id: changge
+  name_zh: "长葛 · 许昌"
+  name_en: "Changge, Xuchang"
+  place_zh: "河南 · 许昌长葛"
+  place_en: "Changge, Xuchang, Henan"
+  lat: 34.2194
+  lon: 113.7681
+  date: "2005–"
+  type: home
+  region: "cn-410000"
+  zoom: 9.0
+  album: ""
+  note_zh: "2005 年在这里出生、长大，是我的家。"
+  note_en: "Born in 2005 and raised here — home."

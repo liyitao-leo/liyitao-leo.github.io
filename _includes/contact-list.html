@@ -1,0 +1,21 @@
+{%- comment -%}
+============================================================
+【多邮箱展示组件】_includes/contact-list.html
+作用：自动读取 _config.yml 中的 emails 列表，以极简纯文字清单方式展示多个邮箱。
+============================================================
+{%- endcomment -%}
+<dl class="email-list">
+  {% for item in site.emails %}
+    <div class="email-row">
+      <dt>{% if page.lang == 'en' %}{{ item.label_en | default: item.label_zh | escape }}{% else %}{{ item.label_zh | escape }}{% endif %}</dt>
+      <dd>
+        <span class="email-address">{{ item.address | escape }}</span>
+        {% assign note_text = item.note_zh %}
+        {% if page.lang == 'en' %}{% assign note_text = item.note_en | default: item.note_zh %}{% endif %}
+        {% if note_text and note_text != "" %}
+          <span class="email-note">{{ note_text | escape }}</span>
+        {% endif %}
+      </dd>
+    </div>
+  {% endfor %}
+</dl>
