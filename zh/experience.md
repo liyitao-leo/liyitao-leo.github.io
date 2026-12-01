@@ -68,7 +68,7 @@ permalink: /experience/
     <h4 class="project-sec-title">项目照片</h4>
     <div class="project-photos is-single" style="--photo-width:  45%;">
       <figure>
-        <img src="{{ '/assets/images/projects/“涵安智行”实物系统.jpg' | relative_url }}" alt="“涵安智行”实物系统">
+        <img src="{{ '/assets/images/projects/“涵安智行”实物系统.jpg' | relative_url }}" alt="“涵安智行”实物系统" loading="lazy" decoding="async">
         <figcaption>“涵安智行”实物系统</figcaption>
       </figure>
     </div>

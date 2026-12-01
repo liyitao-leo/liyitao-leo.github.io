@@ -7,7 +7,7 @@
 {% assign profile = site.profile %}
 <div class="profile-mark">
   {% if profile.logo and profile.logo != "" %}
-    <img src="{{ profile.logo | strip | relative_url }}" alt="{{ profile.label | escape }}" width="{{ profile.logo_width | default: 130 }}">
+    <img src="{{ profile.logo | strip | relative_url }}" alt="{{ profile.label | escape }}" width="{{ profile.logo_width | default: 130 }}" decoding="async">
   {% else %}
     <span class="profile-initial" aria-hidden="true">{{ site.title | slice: 0 | escape }}</span>
     <span class="profile-label">{{ profile.label | escape }}</span>

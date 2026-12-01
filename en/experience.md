@@ -68,7 +68,7 @@ permalink: /en/experience/
     <h4 class="project-sec-title">Photos</h4>
     <div class="project-photos is-single" style="--photo-width: 45%;">
       <figure>
-        <img src="{{ '/assets/images/projects/“涵安智行”实物系统.jpg' | relative_url }}" alt="Cloud Flow hardware prototype">
+        <img src="{{ '/assets/images/projects/“涵安智行”实物系统.jpg' | relative_url }}" alt="Cloud Flow hardware prototype" loading="lazy" decoding="async">
         <figcaption>Cloud Flow Hardware Prototype</figcaption>
       </figure>
     </div>

@@ -9,7 +9,7 @@ permalink: /
 
 {% include portrait.html %}
 
-你好，我是李溢涛，目前已推免（保研）至**西南交通大学**信息科学与技术学院攻读通信工程专业硕士学位（2027级入学），师从[**刘刚**](https://faculty.swjtu.edu.cn/liugang/)副教授。目前正于**辽宁工程技术大学**电子与信息工程学院攻读电子信息工程专业本科学位（2023–2027），本科期间在学院**博智超云实验室**开展科研与工程实践。
+你好，我是李溢涛，目前已推免至**西南交通大学**硕士学位（2027级入学），师从[**刘刚**](https://faculty.swjtu.edu.cn/liugang/)副教授。目前正于**辽宁工程技术大学**电子与信息工程学院攻读电子信息工程专业本科学位（2023–2027），本科期间在**博智超云实验室**开展科研与工程实践。
 
 ---
 
@@ -29,7 +29,7 @@ permalink: /
 ## 近期动态
 
 <ul class="timeline-list">
-  <li><span class="timeline-date">2026.10 – 至今</span><span class="timeline-text">进入本科毕业前的“Gap Year”，调整节奏、探索生活，同时为研究生阶段的科研学习做前期准备。</span></li>
+  <li><span class="timeline-date">2026.10 – 至今</span><span class="timeline-text">进入本科毕业前的“Gap Year”，调整节奏、探索生活，同时为研究生阶段的科研学习做准备。</span></li>
   <li><span class="timeline-date">2026.09</span><span class="timeline-text">通过推免录取至西南交通大学信息科学与技术学院通信工程专业（2027级硕士研究生）。</span></li>
   <li><span class="timeline-date">2026.07</span><span class="timeline-text">在第 19 届中国大学生计算机设计大赛（物联网应用赛道）中荣获<strong>国家级二等奖</strong>（个人首个国家级奖项）。</span></li>
   <li><span class="timeline-date">2026.07</span><span class="timeline-text">获学校公派赴俄罗斯乌拉尔联邦大学（UrFU）参加 <strong>2026 Summer University</strong> 国际暑期大学项目（7 月 3 日–19 日），并在 <strong>HackAtom</strong> 国际黑客松中荣获 <strong>Best Project</strong>。</span></li>

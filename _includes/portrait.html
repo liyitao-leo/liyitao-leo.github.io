@@ -8,6 +8,7 @@
 {% if site.profile.portrait and site.profile.portrait != "" %}
 <div class="floatpic" {% if site.profile.portrait_width %}style="--portrait-width: {{ site.profile.portrait_width }};"{% endif %}>
   <img src="{{ site.profile.portrait | strip | relative_url }}"
-       alt="{{ site.profile.portrait_alt | escape }}">
+       alt="{{ site.profile.portrait_alt | escape }}"
+       decoding="async">
 </div>
 {% endif %}
