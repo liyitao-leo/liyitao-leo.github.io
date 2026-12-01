@@ -7,6 +7,6 @@ title: 邮箱
 permalink: /contact/
 ---
 
-如有学术交流、项目合作或其他事宜，欢迎通过以下邮箱联系我。
+如有日常聊天、学术交流、项目合作或其他事宜，欢迎通过以下邮箱联系我。
 
 {% include contact-list.html %}

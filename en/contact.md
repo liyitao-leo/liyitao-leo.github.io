@@ -8,6 +8,6 @@ lang: en
 permalink: /en/contact/
 ---
 
-For academic correspondence, project collaborations, or general inquiries, feel free to reach me at the email addresses below.
+For casual chats, academic correspondence, project collaborations, or general inquiries, feel free to reach me at the email addresses below.
 
 {% include contact-list.html %}
