@@ -8,6 +8,6 @@ lang: zh-CN
 
 欢迎来到我的个人主页。
 
-这个网站基于 Jekyll 与 GitHub Pages 搭建，灵感源于https://caihanlin.com/，用来记录我。
+这个网站基于 Jekyll 与 GitHub Pages 搭建，灵感源于<https://caihanlin.com/>，用来记录我。
 
 接下来的「Gap Year」以及即将开启的研究生阶段，我会陆续把我的近况更新在这里。
