@@ -22,7 +22,7 @@ link_target_mode: "external"
 
 # 隐私访问统计（仅你自己登录 Cloudflare 后台可见，网页上不显示任何访客数字；仅上线后的生产环境生效）
 # 申请位置：https://dash.cloudflare.com/ -> Analytics & Logs -> Web Analytics -> Add a site -> 复制 token 填在下方引号内
-cloudflare_analytics_token: ""
+cloudflare_analytics_token: "af89a5160c174ec2a66f3277e88cfedf"
 
 # ------------------------------------------------------------
 # 左侧个人名片栏配置（空着的项会自动隐藏）
