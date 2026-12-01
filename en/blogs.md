@@ -8,7 +8,7 @@ lang: en
 permalink: /en/blogs/
 ---
 
-Notes on engineering projects, paper readings, and travel reflections will be posted here.
+Things I want to share will be posted here.
 
 {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in years %}

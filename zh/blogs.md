@@ -7,7 +7,7 @@ title: 博客
 permalink: /blogs/
 ---
 
-这里会陆续记录我的技术复盘、论文阅读笔记以及旅行见闻。
+这里会陆续记录我想说的。
 
 {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in years %}
